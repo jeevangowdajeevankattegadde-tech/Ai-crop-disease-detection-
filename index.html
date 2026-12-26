@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CropCare AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f8f1;
+    color: #263b29;
+}
+
+header {
+    background: #176b36;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+nav {
+    background: #10542b;
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+    background: linear-gradient(120deg, #d9f5d8, #a9dfa9);
+}
+
+.hero h2 {
+    font-size: 32px;
+    color: #145c2c;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+.section-title {
+    text-align: center;
+    margin: 25px 0;
+    color: #176b36;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+    text-align: center;
+}
+
+.card h3 {
+    color: #176b36;
+    margin: 12px 0;
+}
+
+.card p {
+    line-height: 1.5;
+}
+
+.card .emoji {
+    font-size: 40px;
+}
+
+button {
+    background: #208b45;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #10542b;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+}
+
+.tool {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 650px;
+    margin: 25px auto;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+#result {
+    margin-top: 18px;
+    padding: 15px;
+    background: #e5f5e6;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+footer {
+    background: #10542b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 CropCare AI</h1>
+    <p>Smart Farming | Healthy Crops | Better Future</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#crop">Crop Advisor</a>
+    <a href="#disease">Disease Help</a>
+    <a href="#tips">Tips</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Welcome to CropCare AI</h2>
+    <p>Your Smart AI Farming Assistant</p>
+    <p>Get crop suggestions, plant care information
+       and farming guidance in one place.</p>
+    <button onclick="document.getElementById('crop').scrollIntoView()">
+        Explore Now
+    </button>
+</section>
+
+<div class="container" id="features">
+
+    <h2 class="section-title">Our Features</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🌾</div>
+            <h3>Crop Recommendation</h3>
+            <p>Get crop suggestions based on soil conditions.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍃</div>
+            <h3>Disease Assistance</h3>
+            <p>Explore common crop diseases and their care.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌦️</div>
+            <h3>Weather Awareness</h3>
+            <p>Understand how weather affects farming.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">👨‍🌾</div>
+            <h3>Smart Farming</h3>
+            <p>Learn useful techniques for healthy crops.</p>
+        </div>
+
+    </div>
+</div>
+
+<section class="container" id="crop">
+    <h2 class="section-title">🌾 Crop Recommendation</h2>
+
+    <div class="tool">
+        <h3>Enter Your Soil Details</h3>
+
+        <label>Nitrogen (N)</label>
+        <input type="number" id="n" placeholder="Enter nitrogen value">
+
+        <label>Phosphorus (P)</label>
+        <input type="number" id="p" placeholder="Enter phosphorus value">
+
+        <label>Potassium (K)</label>
+        <input type="number" id="k" placeholder="Enter potassium value">
+
+        <label>Soil pH</label>
+        <input type="number" id="ph" step="0.1" placeholder="Enter soil pH">
+
+        <button onclick="recommendCrop()">Recommend Crop</button>
+
+        <div id="cropResult"></div>
+    </div>
+</section>
+
+<section class="container" id="disease">
+    <h2 class="section-title">🍃 Crop Disease Assistant</h2>
+
+    <div class="tool">
+        <h3>Select Your Crop</h3>
+
+        <select id="plant">
+            <option value="">Select Crop</option>
+            <option value="rice">Rice</option>
+            <option value="tomato">Tomato</option>
+            <option value="potato">Potato</option>
+            <option value="wheat">Wheat</option>
+        </select>
+
+        <label>Describe the plant symptoms</label>
+        <textarea id="symptoms"
+        placeholder="Example: Yellow leaves and brown spots..."></textarea>
+
+        <button onclick="checkDisease()">Get Plant Care Advice</button>
+
+        <div id="diseaseResult"></div>
+    </div>
+</section>
+
+<section class="container" id="tips">
+    <h2 class="section-title">🌱 Smart Farming Tips</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>💧 Water Management</h3>
+            <p>Water crops according to soil moisture and crop needs.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌿 Soil Health</h3>
+            <p>Use soil testing to understand nutrient requirements.</p>
+        </div>
+
+        <div class="card">
+            <h3>☀️ Sunlight</h3>
+            <p>Ensure crops receive suitable sunlight for growth.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h3>🌱 CropCare AI</h3>
+    <p>Technology for Smarter Agriculture</p>
+    <p>© 2026 CropCare AI Project</p>
+</footer>
+
+<script>
+
+function recommendCrop() {
+
+    let n = Number(document.getElementById("n").value);
+    let p = Number(document.getElementById("p").value);
+    let k = Number(document.getElementById("k").value);
+    let ph = Number(document.getElementById("ph").value);
+
+    let result = document.getElementById("cropResult");
+
+    if (
+        document.getElementById("n").value === "" ||
+        document.getElementById("p").value === "" ||
+        document.getElementById("k").value === "" ||
+        document.getElementById("ph").value === "" ||
+        n < 0 || p < 0 || k < 0 || ph < 0 || ph > 14
+    ) {
+        result.innerHTML = "Please enter valid soil values.";
+        return;
+    }
+
+    let crop;
+
+    if (ph >= 5.5 && ph <= 7.5 && n > 40) {
+        crop = "🌾 Wheat may be worth considering.";
+    }
+    else if (ph >= 5.0 && ph <= 7.0 && p > 30) {
+        crop = "🍅 Tomato may be worth considering.";
+    }
+    else if (ph >= 5.5 && ph <= 7.0 && k > 30) {
+        crop = "🥔 Potato may be worth considering.";
+    }
+    else {
+        crop = "🌱 More soil and climate information is needed to suggest a suitable crop.";
+    }
+
+    result.innerHTML =
+        "<h3>Recommendation</h3>" +
+        "<p>" + crop + "</p>" +
+        "<p>These are basic demonstration rules, not an AI prediction. Check local climate, soil test interpretation and water availability before choosing a crop.</p>";
+}
+
+function checkDisease() {
+
+    let plant = document.getElementById("plant").value;
+    let symptoms = document.getElementById("symptoms").value.trim();
+
+    let result = document.getElementById("diseaseResult");
+
+    if (plant === "" || symptoms === "") {
+        result.innerHTML = "Please select a crop and describe its symptoms.";
+        return;
+    }
+
+    let advice = {
+        rice: "Rice plants can be affected by fungal and bacterial diseases. Check for leaf spots, lesions and unusual discoloration.",
+        tomato: "Tomato plants may develop early blight, late blight or bacterial diseases. Observe leaf patterns and fruit symptoms.",
+        potato: "Potato plants can develop early or late blight. Look for unusual leaf spots and wilting.",
+        wheat: "Wheat may be affected by rust and other fungal diseases. Look for unusual spots or colored pustules."
+    };
+
+    result.innerHTML =
+        "<h3>Plant Care Information</h3>" +
+        "<p><b>Crop:</b> " + plant.toUpperCase() + "</p>" +
+        "<p><b>Your symptoms:</b> " + escapeHTML(symptoms) + "</p>" +
+        "<p>" + advice[plant] + "</p>" +
+        "<p><b>Note:</b> This is general guidance, not a confirmed diagnosis. A clear leaf photo and expert assessment can help identify the problem.</p>";
+}
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+</script>
+
+</body>
+</html>
