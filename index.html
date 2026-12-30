@@ -373,7 +373,48 @@ leafInput.addEventListener("change", function() {
         leafPreview.style.display = "block";
     }
 });
+let leafModel;
 
+async function loadLeafModel() {
+    const modelURL = "./model.json";
+    const metadataURL = "./metadata.json";
+
+    leafModel = await tmImage.load(modelURL, metadataURL);
+}
+
+async function predictLeaf() {
+    const image = document.getElementById("leafPreview");
+    const result = document.getElementById("aiResult");
+
+    if (!image.src || !document.getElementById("leafImage").files.length) {
+        result.innerHTML = "Please upload a tomato leaf image first.";
+        return;
+    }
+
+    try {
+        result.innerHTML = "AI is analysing the image...";
+
+        if (!leafModel) {
+            await loadLeafModel();
+        }
+
+        const predictions = await leafModel.predict(image);
+
+        predictions.sort((a, b) => b.probability - a.probability);
+
+        const best = predictions[0];
+
+        result.innerHTML =
+            "<h3>AI Result: " + best.className.trim() +
+            "</h3><p>Confidence: " +
+            (best.probability * 100).toFixed(2) + "%</p>" +
+            "<p>Prototype result only. Please verify before taking action.</p>";
+
+    } catch (error) {
+        result.innerHTML = "Error loading AI model. Please check the model files.";
+        console.error(error);
+    }
+}
 </script>
 
 </body>
