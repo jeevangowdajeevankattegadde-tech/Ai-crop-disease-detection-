@@ -243,6 +243,16 @@ footer {
             <option value="potato">Potato</option>
             <option value="wheat">Wheat</option>
         </select>
+        <label>Upload Tomato Leaf Image</label>
+<input type="file" id="leafImage" accept="image/*">
+
+<img id="leafPreview" style="max-width:250px; display:none;">
+
+<button type="button" onclick="predictLeaf()">
+    Analyse Leaf with AI
+</button>
+
+<div id="aiResult"></div>
 
         <label>Describe the plant symptoms</label>
         <textarea id="symptoms"
